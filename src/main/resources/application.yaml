@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: gaontak-backend
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/gaontak
+    username: postgres
+    password: postgres
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+
+  flyway:
+    enabled: true
+
