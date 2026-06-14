@@ -1,6 +1,9 @@
 package com.gaontak.gaontak_backend.entity;
 
+import com.gaontak.gaontak_backend.enums.ArticleType;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
 import java.time.LocalDateTime;
 import java.util.UUID;
@@ -12,15 +15,16 @@ public class Article {
     @Id
     private UUID id;
 
+    @NotBlank(message = "Title is required")
     private String title;
 
     @Column(unique = true)
     private String slug;
 
-    @Column(columnDefinition = "TEXT")
+    @NotBlank(message = "Summary is required")
     private String summary;
 
-    @Column(columnDefinition = "TEXT", nullable = false)
+    @NotBlank(message = "Content is required")
     private String content;
 
     private String coverImageUrl;
@@ -29,7 +33,9 @@ public class Article {
 
     private String tags;
 
-    private String type;
+    @NotNull(message = "Type is required")
+    @Enumerated(EnumType.STRING)
+    private ArticleType type;
 
     private String status;
 
@@ -37,7 +43,16 @@ public class Article {
 
     private LocalDateTime publishedDate;
 
+    @Column(name = "author_id")
     private UUID authorId;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(
+            name = "author_id",
+            insertable = false,
+            updatable = false
+    )
+    private User author;
 
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
@@ -112,11 +127,11 @@ public class Article {
         this.tags = tags;
     }
 
-    public String getType() {
+    public ArticleType getType() {
         return type;
     }
 
-    public void setType(String type) {
+    public void setType(ArticleType type) {
         this.type = type;
     }
 
@@ -150,6 +165,14 @@ public class Article {
 
     public void setAuthorId(UUID authorId) {
         this.authorId = authorId;
+    }
+
+    public User getAuthor() {
+        return author;
+    }
+
+    public void setAuthor(User author) {
+        this.author = author;
     }
 
     public LocalDateTime getCreatedAt() {
